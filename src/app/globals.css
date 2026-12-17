@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0a0a0c;
+  --color-graphite: #131318;
+  --color-ivory: #f4efe6;
+  --color-ash: #8e8b82;
+  --color-amber: #d4a373;
+  --color-copper: #b07d52;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0a0a0c;
+  --bg-graphite: #131318;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-ivory: #f4efe6;
+  --text-ash: #8e8b82;
+  --accent-amber: #d4a373;
+  --accent-copper: #b07d52;
+}
+
+html,
+body {
+  background-color: #0a0a0c;
+  color: #f4efe6;
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 163, 115, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 115, 0.45);
+}
+
+/* Custom range slider for The Scent Lab */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f4efe6;
+  border: 2px solid #d4a373;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212, 163, 115, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 18px rgba(212, 163, 115, 0.8);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f4efe6;
+  border: 2px solid #d4a373;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212, 163, 115, 0.55);
+}
+
+/* Delicate glass film grain overlay */
+.lab-grain {
+  background-image: radial-gradient(
+    rgba(244, 239, 230, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Oil drop preloader animations */
+@keyframes oilDropGrowAndFall {
+  0% {
+    transform: translateY(-76px) scale(0.15);
+    opacity: 0;
+  }
+  28% {
+    transform: translateY(-64px) scale(1);
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(-58px) scale(1.06, 1.15);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(16px) scale(0.86, 1.24);
+    opacity: 1;
+  }
+  74% {
+    transform: translateY(20px) scale(0.4, 0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(20px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-oil-drop {
+  animation: oilDropGrowAndFall 1.75s cubic-bezier(0.55, 0.05, 0.68, 0.53) forwards;
+}
+
+.animate-ripple-1 {
+  animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+  opacity: 0;
+}
+
+.animate-ripple-2 {
+  animation: rippleExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) 1.22s forwards;
+  opacity: 0;
+}
+
+.animate-ripple-3 {
+  animation: rippleExpand 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+  opacity: 0;
+}
